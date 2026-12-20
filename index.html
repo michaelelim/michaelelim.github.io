@@ -119,6 +119,15 @@
         }
 
         /* Tools grid */
+        .tools-section { margin-bottom: 48px; }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text);
+        }
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -267,7 +276,9 @@
             <p class="blurb">Small, focused utilities built for everyday productivity — clipboard management, Pomodoro focus, scorekeeping, and more.</p>
         </header>
 
-        <div class="tools-grid">
+        <section class="tools-section">
+            <h2 class="section-title">🎉 Fun</h2>
+            <div class="tools-grid">
             <a class="tool-card new" href="https://christmas-karaoke-browser-based-group-christmas-pw3hu8496f.openbot.site/" target="_blank">
                 <span class="tool-category">Party Game</span>
                 <span class="tool-icon">🎄</span>
@@ -286,36 +297,11 @@
                 <div class="tool-name">Acrobattle</div>
                 <div class="tool-desc">Phone party game: build a funny backronym from random letters, vote anonymously, and race to 30 points.</div>
             </a>
-            <a class="tool-card new " href="ezconvert/" target="_blank">
-                <span class="tool-category">Conversion</span>
-                <span class="tool-icon">⚡</span>
-                <div class="tool-name">EZConvert</div>
-                <div class="tool-desc">Drag &amp; drop any file to convert instantly. Images, text, CSV/JSON, video thumbnails — all in your browser, no uploads.</div>
-            </a>
             <a class="tool-card new" href="https://michaelelim.github.io/soundboard/" target="_blank">
                 <span class="tool-category">Soundboard</span>
                 <span class="tool-icon">🔊</span>
                 <div class="tool-name">Soundboard</div>
                 <div class="tool-desc">Drag &amp; drop MP3/WAV/OGG files to create playable buttons hosted at michaelelim.github.io/soundboard.</div>
-            </a>
-            <a class="tool-card new" href="unit-converter/" target="_blank">
-                <span class="tool-category">Utility</span>
-                <span class="tool-icon">🔄</span>
-                <div class="tool-name">Unit Converter</div>
-                <div class="tool-desc">Convert between units of length, weight, temperature, volume, area, and speed. Live conversion as you type.</div>
-            </a>
-            
-            <a class="tool-card" href="clipboarder/" target="_blank">
-                <span class="tool-category">Productivity</span>
-                <span class="tool-icon">📋</span>
-                <div class="tool-name">Clipboarder</div>
-                <div class="tool-desc">Quick-access clipboard buttons with tabs, favorites, and one-click copy. Built for managing email templates and case notes.</div>
-            </a>
-            <a class="tool-card" href="flexpomo/" target="_blank">
-                <span class="tool-category">Focus</span>
-                <span class="tool-icon">🍅</span>
-                <div class="tool-name">FlexPomo</div>
-                <div class="tool-desc">Flexible Pomodoro timer for focused work sessions. Customize your intervals and stay productive.</div>
             </a>
             <a class="tool-card" href="scoreboard2025/" target="_blank">
                 <span class="tool-category">Sports</span>
@@ -323,13 +309,17 @@
                 <div class="tool-name">Scoreboard</div>
                 <div class="tool-desc">Track scores on the field with one-tap add and double-tap remove. Syncs with your watch for hands-free updates.</div>
             </a>
-            <a class="tool-card" href="jobcoach-frontend/" target="_blank">
-                <span class="tool-category">Career</span>
-                <span class="tool-icon">💼</span>
-                <div class="tool-name">JobCoach</div>
-                <div class="tool-desc">Site to assist people in finding work and navigating the job search.</div>
+            </div>
+        </section>
+        <section class="tools-section">
+            <h2 class="section-title">🧰 Utilities</h2>
+            <div class="tools-grid">
+            <a class="tool-card new " href="ezconvert/" target="_blank">
+                <span class="tool-category">Conversion</span>
+                <span class="tool-icon">⚡</span>
+                <div class="tool-name">EZConvert</div>
+                <div class="tool-desc">Drag &amp; drop any file to convert instantly. Images, text, CSV/JSON, video thumbnails — all in your browser, no uploads.</div>
             </a>
-
             <a class="tool-card new" href="sunrise/" target="_blank">
                 <span class="tool-category">Wellness</span>
                 <span class="tool-icon">🌅</span>
@@ -342,20 +332,43 @@
                 <div class="tool-name">Mindful</div>
                 <div class="tool-desc">Meditation timer with ambient sounds. Guided breathing exercises: box breathing, 4-7-8 relaxation, and more.</div>
             </a>
-            <a class="tool-card new" href="stockviz/" target="_blank">
-                <span class="tool-category">Finance</span>
-                <span class="tool-icon">📈</span>
-                <div class="tool-name">StockViz</div>
-                <div class="tool-desc">Compare your trades vs buy & hold with charts, indicators, and strategy sharing.</div>
-            </a>
             <a class="tool-card new" href="voicegen/" target="_blank">
                 <span class="tool-category">Productivity</span>
                 <span class="tool-icon">🎙️</span>
                 <div class="tool-name">VoiceGen</div>
                 <div class="tool-desc">Text-to-speech with voice, pitch, and speed controls. Speak, pause, resume, or download as audio.</div>
             </a>
-        </div>
-
+            </div>
+        </section>
+        <section class="tools-section">
+            <h2 class="section-title">💼 Work</h2>
+            <div class="tools-grid">
+            <a class="tool-card" href="clipboarder/" target="_blank">
+                <span class="tool-category">Productivity</span>
+                <span class="tool-icon">📋</span>
+                <div class="tool-name">Clipboarder</div>
+                <div class="tool-desc">Quick-access clipboard buttons with tabs, favorites, and one-click copy. Built for managing email templates and case notes.</div>
+            </a>
+            <a class="tool-card" href="flexpomo/" target="_blank">
+                <span class="tool-category">Focus</span>
+                <span class="tool-icon">🍅</span>
+                <div class="tool-name">FlexPomo</div>
+                <div class="tool-desc">Flexible Pomodoro timer for focused work sessions. Customize your intervals and stay productive.</div>
+            </a>
+            <a class="tool-card" href="jobcoach-frontend/" target="_blank">
+                <span class="tool-category">Career</span>
+                <span class="tool-icon">💼</span>
+                <div class="tool-name">JobCoach</div>
+                <div class="tool-desc">Site to assist people in finding work and navigating the job search.</div>
+            </a>
+            <a class="tool-card new" href="stockviz/" target="_blank">
+                <span class="tool-category">Finance</span>
+                <span class="tool-icon">📈</span>
+                <div class="tool-name">StockViz</div>
+                <div class="tool-desc">Compare your trades vs buy & hold with charts, indicators, and strategy sharing.</div>
+            </a>
+            </div>
+        </section>
         <div style="text-align:center;margin-top:36px;opacity:0;animation:fadeInUp 0.5s ease-out 0.5s forwards">
             <p style="font-size:13px;color:var(--text-dim)">
                 Each new tool added here will appear as a card ✨
