@@ -82,9 +82,10 @@
         .container {
             position: relative;
             z-index: 1;
-            max-width: 840px;
+            width: 100%;
+            max-width: none;
             margin: 0 auto;
-            padding: 80px 24px 60px;
+            padding: 80px clamp(16px, 3vw, 48px) 60px;
         }
 
         /* Header */
