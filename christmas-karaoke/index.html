@@ -7,9 +7,13 @@
 <meta name="description" content="A browser-based group Christmas karaoke party. Vote on a carol, then sing it together acapella while the lyrics scroll on every phone.">
 <meta name="theme-color" content="#0b1a12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
+<nav class="limtools-bar" aria-label="LimTools">
+  <a class="limtools-bar__brand" href="/"><span aria-hidden="true">⚡</span> LimTools</a>
+  <a class="limtools-bar__back" href="/">← All tools</a>
+</nav>
 <div id="app" aria-live="polite"></div>
 <div id="toast" class="toast" hidden></div>
 <script src="vendor/mqtt.min.js"></script>

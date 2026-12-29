@@ -54,6 +54,7 @@
                     <path d="m20 20-3.5-3.5"></path>
                 </svg>
                 <input id="tool-search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+                <kbd id="search-kbd">⌘K</kbd>
             </div>
         </div>
     </nav>
@@ -66,13 +67,47 @@
             <div class="hero__meta">
                 <span>Built by Michael Lim</span>
                 <span>No installs</span>
-                <span>Free to use</span>
+                <span>Free tools, no account</span>
             </div>
-            <a class="hero__featured" href="flexpomo/" target="_blank" rel="noopener">
-                <span class="hero__featured-tag">Featured</span>
-                <span><strong>FlexPomo</strong> — a flexible focus timer that fits your day</span>
-            </a>
+
+            <!-- Featured slot: rotates between one Work tool and one party game. Add premium entries via the feature flag. -->
+            <div class="featured" id="featured" data-feature="featured">
+                <div class="featured__head">
+                    <span class="hero__featured-tag">Featured</span>
+                    <div class="featured__dots" role="tablist" aria-label="Featured tools">
+                        <button class="featured__dot" type="button" role="tab" aria-selected="true" aria-label="Show FlexPomo" data-featured-dot="0"></button>
+                        <button class="featured__dot" type="button" role="tab" aria-selected="false" aria-label="Show Mafia" data-featured-dot="1"></button>
+                    </div>
+                </div>
+                <div class="featured__slides">
+                    <a class="featured-card" href="flexpomo/" target="_blank" rel="noopener" data-featured-slide="0" data-tier="free">
+                        <span class="featured-card__icon" aria-hidden="true">🍅</span>
+                        <span class="featured-card__body">
+                            <span class="featured-card__kicker">Work · Focus</span>
+                            <span class="featured-card__title">FlexPomo</span>
+                            <span class="featured-card__desc">A flexible focus timer that fits your day, with intervals you control.</span>
+                        </span>
+                        <span class="featured-card__cta">Open →</span>
+                    </a>
+                    <a class="featured-card" href="/mafia/" target="_blank" rel="noopener" data-featured-slide="1" data-tier="free" hidden>
+                        <span class="featured-card__icon" aria-hidden="true">🕶️</span>
+                        <span class="featured-card__body">
+                            <span class="featured-card__kicker">Fun · Party Game</span>
+                            <span class="featured-card__title">Mafia</span>
+                            <span class="featured-card__desc">Secret roles, day votes, and night actions — moderated by the app. Join by QR or room code.</span>
+                        </span>
+                        <span class="featured-card__cta">Open →</span>
+                    </a>
+                </div>
+            </div>
         </header>
+
+        <!-- Quiet premium preview: always visible, never gates free tools -->
+        <div class="premium-strip" data-feature="premium-preview">
+            <span class="premium-strip__lock" aria-hidden="true">🔒</span>
+            <p><strong>Premium games</strong> — a new tier is on the way. Free tools stay free.</p>
+            <span class="tool-badge tool-badge--soon">Coming soon</span>
+        </div>
 
         <!-- Premium slot: revealed by LIMTOOLS_CONFIG.features.premium in script.js -->
         <section class="premium-callout" data-feature="premium" hidden aria-label="Premium games">
@@ -89,7 +124,6 @@
             <h2 class="section-title">🎉 Fun <span class="section-title__count" data-count>6 tools</span></h2>
             <div class="tools-grid">
             <a class="tool-card" data-group="fun" data-tier="free" href="/psychiatrist/" target="_blank" rel="noopener">
-                <span class="tool-badge tool-badge--new">New</span>
                 <span class="tool-category">Party Game</span>
                 <span class="tool-icon" aria-hidden="true">🛋️</span>
                 <span class="tool-name">Psychiatrist</span>
@@ -97,7 +131,6 @@
                 <span class="tool-meta"><span>2–20 players</span><span>No install</span></span>
             </a>
             <a class="tool-card" data-group="fun" data-tier="free" href="/order-up/" target="_blank" rel="noopener">
-                <span class="tool-badge tool-badge--new">New</span>
                 <span class="tool-category">Party Game</span>
                 <span class="tool-icon" aria-hidden="true">🍳</span>
                 <span class="tool-name">Order Up!</span>
@@ -126,7 +159,6 @@
                 <span class="tool-meta"><span>Vote &amp; score</span><span>No install</span></span>
             </a>
             <a class="tool-card" data-group="fun" data-tier="free" href="twotips/" target="_blank" rel="noopener">
-                <span class="tool-badge tool-badge--new">New</span>
                 <span class="tool-category">Party Game</span>
                 <span class="tool-icon" aria-hidden="true">🤫</span>
                 <span class="tool-name">Two Tips</span>
@@ -243,7 +275,7 @@
                     <span class="tool-desc">Reserved slot for a paid release. Card states for free, premium, and coming soon are already styled.</span>
                     <span class="tool-meta"><span>One-time unlock</span><span>Browser-only</span></span>
                 </div>
-                <div class="tool-card tool-card--premium tool-card--soon" data-tier="premium" aria-disabled="true">
+                <div class="tool-card tool-card--premium tool-card--locked tool-card--soon" data-tier="premium" aria-disabled="true">
                     <span class="tool-badge tool-badge--soon">Coming soon</span>
                     <span class="tool-category">Premium Game</span>
                     <span class="tool-icon" aria-hidden="true">🧩</span>
@@ -255,8 +287,8 @@
         </section>
 
         <div class="empty-state" id="empty-state" hidden>
-            <h3>No tools match that search</h3>
-            <p>Try a game, a tool name, or a category like “wellness”.</p>
+            <h3>Nothing here yet</h3>
+            <p>Try “game”, “focus”, or “wellness” — or clear the search to see everything.</p>
         </div>
 
         <!-- Pricing modal skeleton: opens only when premium UI is enabled -->
@@ -269,7 +301,8 @@
         </dialog>
 
         <footer>
-            <p>© 2025–2026 Michael Lim · <a href="https://github.com/michaelelim" target="_blank" rel="noopener">GitHub</a> · Built with ☕ and zero meetings</p>
+            <p class="footer__owner">LimTools is designed, built, and maintained by <strong>Michael Lim</strong>.</p>
+            <p>© 2025–2026 Michael Lim · <a href="https://github.com/michaelelim" target="_blank" rel="noopener">GitHub</a> · Free tools stay free · Built with ☕ and zero meetings</p>
         </footer>
     </div>
     <script src="script.js"></script>

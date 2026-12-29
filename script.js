@@ -242,6 +242,85 @@ document.addEventListener('DOMContentLoaded', () => {
         sections.forEach((section) => observer.observe(section));
     }
 
+    // ---------- Search keyboard shortcut ----------
+    const searchKbd = document.getElementById('search-kbd');
+    const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '');
+    if (searchKbd) {
+        searchKbd.textContent = isMac ? '⌘K' : 'Ctrl K';
+    }
+    document.addEventListener('keydown', (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            if (searchInput) {
+                searchInput.focus();
+                searchInput.select();
+            }
+        }
+    });
+
+    // ---------- Featured carousel ----------
+    // Rotates between a Work tool and a party game. Pauses on hover/focus and
+    // stays static when the visitor prefers reduced motion.
+    const featured = document.getElementById('featured');
+    if (featured) {
+        const slides = Array.from(featured.querySelectorAll('[data-featured-slide]'));
+        const dots = Array.from(featured.querySelectorAll('[data-featured-dot]'));
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0;
+        let timer = null;
+
+        const showSlide = (index) => {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                slide.hidden = i !== current;
+                // Re-trigger the entrance animation on the active slide.
+                if (i === current) {
+                    slide.style.animation = 'none';
+                    void slide.offsetWidth;
+                    slide.style.animation = '';
+                }
+            });
+            dots.forEach((dot, i) => {
+                dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
+            });
+        };
+
+        const stopRotation = () => {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        };
+
+        const startRotation = () => {
+            if (reduceMotion || slides.length < 2 || timer) return;
+            timer = window.setInterval(() => showSlide(current + 1), 7000);
+        };
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                showSlide(i);
+                stopRotation();
+                startRotation();
+            });
+        });
+
+        featured.addEventListener('mouseenter', stopRotation);
+        featured.addEventListener('mouseleave', startRotation);
+        featured.addEventListener('focusin', stopRotation);
+        featured.addEventListener('focusout', startRotation);
+        featured.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                showSlide(current + 1);
+                dots[current]?.focus();
+            } else if (event.key === 'ArrowLeft') {
+                showSlide(current - 1);
+                dots[current]?.focus();
+            }
+        });
+        startRotation();
+    }
+
     // ---------- Pricing modal skeleton ----------
     const pricingDialog = document.getElementById('pricing-dialog');
     document.querySelectorAll('[data-open-pricing]').forEach((button) => {
