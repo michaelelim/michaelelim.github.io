@@ -4,7 +4,11 @@ const LIMTOOLS_CONFIG = {
     features: {
         premium: false
     },
-    pricingModel: 'one-time' // planned default: free tools stay free, premium games unlock once
+    pricingModel: 'one-time', // planned default: free tools stay free, premium games unlock once
+    analytics: {
+        // Optional anonymous endpoint you control. Leave empty for local-only counts.
+        endpoint: ''
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -115,6 +119,127 @@ document.addEventListener('DOMContentLoaded', () => {
                 applySearch();
             }
         });
+    }
+
+    // ---------- Privacy-friendly engagement analytics ----------
+    // No cookies, no personal data, no third-party scripts. Counts are kept
+    // locally and can optionally be forwarded to an endpoint you control.
+    const Analytics = (() => {
+        const STORAGE_KEY = 'limtools:analytics:v1';
+        const dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+        const endpoint = config.analytics && config.analytics.endpoint;
+        const enabled = !dnt;
+
+        const emptyState = () => ({ cardClicks: {}, sectionViews: {}, updatedAt: null });
+
+        const load = () => {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return emptyState();
+                const parsed = JSON.parse(raw);
+                return {
+                    cardClicks: parsed.cardClicks || {},
+                    sectionViews: parsed.sectionViews || {},
+                    updatedAt: parsed.updatedAt || null
+                };
+            } catch (error) {
+                return emptyState();
+            }
+        };
+
+        let state = load();
+
+        const save = () => {
+            state.updatedAt = new Date().toISOString();
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (error) {
+                // Storage can be unavailable in private mode; tracking is best-effort.
+            }
+        };
+
+        const forward = (eventName, payload) => {
+            if (!endpoint || typeof window.fetch !== 'function') return;
+            // Only send an anonymous event when an endpoint is explicitly configured.
+            window.fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event: eventName, ...payload }),
+                keepalive: true
+            }).catch(() => {});
+        };
+
+        const track = (eventName, payload) => {
+            if (!enabled) return;
+            window.dispatchEvent(new CustomEvent('limtools:engagement', { detail: { event: eventName, ...payload } }));
+            forward(eventName, payload);
+        };
+
+        return {
+            trackCardClick(tool, section) {
+                if (!enabled) return;
+                const key = `${section || 'unknown'}::${tool}`;
+                state.cardClicks[key] = (state.cardClicks[key] || 0) + 1;
+                save();
+                track('card_click', { tool, section, count: state.cardClicks[key] });
+            },
+            trackSectionView(section) {
+                if (!enabled) return;
+                state.sectionViews[section] = (state.sectionViews[section] || 0) + 1;
+                save();
+                track('section_view', { section, count: state.sectionViews[section] });
+            },
+            getSummary() {
+                return JSON.parse(JSON.stringify(state));
+            },
+            reset() {
+                state = emptyState();
+                try {
+                    window.localStorage.removeItem(STORAGE_KEY);
+                } catch (error) {
+                    // ignore storage errors
+                }
+            },
+            enabled
+        };
+    })();
+
+    // Expose the aggregate counter for owner checks (e.g. in the console).
+    window.LimToolsAnalytics = Analytics;
+
+    // Card click tracking (delegated, no per-link overhead).
+    document.addEventListener('click', (event) => {
+        const card = event.target.closest('.tool-card[data-group]');
+        if (!card) return;
+        const tool = card.querySelector('.tool-name')?.textContent?.trim() || 'unknown';
+        const section = card.closest('[data-section]')?.dataset.section || card.dataset.group;
+        Analytics.trackCardClick(tool, section);
+    });
+
+    // Section engagement: a section counts as viewed after 2 seconds in view.
+    if (Analytics.enabled && 'IntersectionObserver' in window) {
+        const viewTimers = new Map();
+        const seen = new Set();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const section = entry.target.dataset.section;
+                if (!section) return;
+                if (entry.isIntersecting) {
+                    if (seen.has(section)) return;
+                    viewTimers.set(section, window.setTimeout(() => {
+                        seen.add(section);
+                        Analytics.trackSectionView(section);
+                    }, 2000));
+                } else {
+                    const timer = viewTimers.get(section);
+                    if (timer) {
+                        window.clearTimeout(timer);
+                        viewTimers.delete(section);
+                    }
+                }
+            });
+        }, { threshold: 0.35 });
+        sections.forEach((section) => observer.observe(section));
     }
 
     // ---------- Pricing modal skeleton ----------
