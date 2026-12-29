@@ -11,7 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---------- Scrollspy for sticky nav ----------
     const navLinks = Array.from(document.querySelectorAll('.site-nav__link[data-nav]'));
-    const sections = Array.from(document.querySelectorAll('.tools-section[data-section]'));
+    const searchSections = Array.from(document.querySelectorAll('.tools-section[data-section]'));
+    const navSections = Array.from(document.querySelectorAll('section[data-nav-section], .tools-section[data-section]'));
 
     const setActiveNav = (id) => {
         navLinks.forEach((link) => {
@@ -23,14 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    if (sections.length && navLinks.length) {
+    if (navSections.length && navLinks.length) {
         let ticking = false;
+        const sectionKey = (section) => section.dataset.section || section.id;
         const updateActive = () => {
             const offset = (document.querySelector('.site-nav')?.offsetHeight || 64) + 48;
-            let active = sections[0].dataset.section;
-            for (const section of sections) {
+            let active = sectionKey(navSections[0]);
+            for (const section of navSections) {
                 if (section.getBoundingClientRect().top <= offset) {
-                    active = section.dataset.section;
+                    active = sectionKey(section);
                 }
             }
             setActiveNav(active);
@@ -57,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const query = (searchInput?.value || '').trim().toLowerCase();
         let visibleTotal = 0;
 
-        sections.forEach((section) => {
+        searchSections.forEach((section) => {
             const sectionCards = Array.from(section.querySelectorAll('.tool-card[data-group]'));
             let visibleInSection = 0;
 
@@ -262,6 +264,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.LimToolsAnalytics = Analytics;
 
+    // ---------- Notification list (mailto, no third-party form service) ----------
+    const notifyForm = document.getElementById('notify-form');
+    if (notifyForm) {
+        notifyForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const emailInput = document.getElementById('notify-email');
+            const status = document.getElementById('notify-status');
+            const email = (emailInput?.value || '').trim();
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                if (status) status.textContent = 'Please enter a valid email address.';
+                emailInput?.focus();
+                return;
+            }
+            const subject = encodeURIComponent('Add me to the Outinlimbo Games notification list');
+            const body = encodeURIComponent(`Hi Michael,\n\nPlease add me to the Outinlimbo Games notification list.\n\nEmail: ${email}\n\nThanks!`);
+            window.location.href = `mailto:michaelelim@gmail.com?subject=${subject}&body=${body}`;
+            if (status) status.textContent = 'Opening your email app — send the message to finish joining.';
+            notifyForm.reset();
+        });
+    }
+
     document.addEventListener('click', (event) => {
         const card = event.target.closest('.tool-card[data-group]');
         if (!card) return;
@@ -292,6 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }, { threshold: 0.35 });
-        sections.forEach((section) => observer.observe(section));
+        searchSections.forEach((section) => observer.observe(section));
     }
 });

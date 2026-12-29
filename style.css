@@ -1311,3 +1311,254 @@ footer a:hover {
         transform: none;
     }
 }
+
+/* ============================================================
+   Outinlimbo Games — content sections
+   ============================================================ */
+.site-nav__brand {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.content-section {
+    margin-bottom: var(--space-12);
+    scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.section-lead {
+    max-width: 700px;
+    margin: calc(var(--space-5) * -1 + 4px) 0 var(--space-6);
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+    line-height: 1.6;
+}
+
+/* How to Play */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.step-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+}
+
+.step-card__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: rgba(129, 140, 248, 0.14);
+    border: 1px solid rgba(129, 140, 248, 0.32);
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+.step-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-2);
+}
+
+.step-card p {
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+    line-height: 1.55;
+}
+
+/* Extra game info */
+.tool-more {
+    display: block;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin-top: var(--space-1);
+}
+
+/* My Philosophy */
+.philosophy-card {
+    max-width: 760px;
+    padding: clamp(var(--space-6), 4vw, var(--space-10));
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(129, 140, 248, 0.24);
+    background:
+        radial-gradient(520px circle at 0% 0%, rgba(129, 140, 248, 0.12), transparent 60%),
+        var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.philosophy-card p {
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+}
+
+.philosophy-card p:last-child {
+    margin-bottom: 0;
+}
+
+.philosophy-lead {
+    font-family: var(--font-display);
+    color: var(--text) !important;
+    font-size: clamp(var(--text-lg), 2.4vw, 24px) !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-5) !important;
+}
+
+/* Support */
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.support-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-8);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.support-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.22);
+    font-size: 24px;
+    margin-bottom: var(--space-1);
+}
+
+.support-card h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.support-card p {
+    color: var(--text-secondary);
+    font-size: var(--text-base);
+    line-height: 1.6;
+}
+
+.support-card .btn {
+    margin-top: var(--space-2);
+}
+
+.support-note {
+    color: var(--text-muted) !important;
+    font-size: var(--text-sm) !important;
+}
+
+.support-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.notify-form {
+    display: flex;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: var(--space-2);
+}
+
+.notify-form input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: rgba(11, 17, 32, 0.7);
+    color: var(--text);
+    font-family: inherit;
+    font-size: var(--text-base);
+    transition: border-color var(--duration) ease;
+}
+
+.notify-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.notify-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.notify-form .btn {
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 960px) {
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card,
+    .support-card {
+        padding: var(--space-5);
+    }
+
+    .notify-form {
+        flex-direction: column;
+    }
+
+    .notify-form .btn {
+        width: 100%;
+    }
+
+    .site-nav__brand {
+        font-size: var(--text-base);
+    }
+}
