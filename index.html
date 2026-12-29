@@ -3,35 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LimTools — Everyday tools &amp; party games by Michael Lim</title>
-    <meta name="description" content="A curated collection of browser tools for work, focus, and everyday utilities, plus party games for the room. No installs, no sign-ups.">
+    <title>LimTools Party Games — by Michael Lim</title>
+    <meta name="description" content="Six browser party games for phones and the room: Psychiatrist, Order Up!, Mafia, Diddly Squat, Acrobattle, and Two Tips. Join by QR or room code. No installs, no sign-ups.">
     <meta name="theme-color" content="#0b1120">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="LimTools — Everyday tools &amp; party games">
-    <meta property="og:description" content="Browser tools for work, focus, and everyday utilities, plus party games for the room. No installs, no sign-ups.">
+    <meta property="og:title" content="LimTools Party Games">
+    <meta property="og:description" content="Six browser party games for phones and the room. Join by QR or room code. No installs, no sign-ups.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://michaelelim.github.io/">
     <meta property="og:site_name" content="LimTools">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="LimTools — Everyday tools &amp; party games">
-    <meta name="twitter:description" content="Browser tools for work, focus, and everyday utilities, plus party games for the room. No installs, no sign-ups.">
+    <meta name="twitter:title" content="LimTools Party Games">
+    <meta name="twitter:description" content="Six browser party games for phones and the room. Join by QR or room code. No installs, no sign-ups.">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23818cf8'><path d='M13 3L4 14h7l-2 7 9-11h-7l2-7z'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script>
-        if (window.location.pathname.includes('/color-tool')) {
-            window.location.href = '/';
-        }
-    </script>
-
     <div class="bg-orbs" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -43,17 +37,14 @@
         <div class="site-nav__inner">
             <a class="site-nav__brand" href="#top">⚡ Lim<span>Tools</span></a>
             <div class="site-nav__links">
-                <a class="site-nav__link" href="#fun" data-nav="fun">🎉 Fun</a>
-                <a class="site-nav__link" href="#entertainment" data-nav="entertainment">🎪 Entertainment</a>
-                <a class="site-nav__link" href="#utilities" data-nav="utilities">🧰 Utilities</a>
-                <a class="site-nav__link" href="#work" data-nav="work">💼 Work</a>
+                <a class="site-nav__link" href="#games" data-nav="games" aria-current="true">🎉 Party Games</a>
             </div>
             <div class="site-nav__search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
                     <path d="m20 20-3.5-3.5"></path>
                 </svg>
-                <input id="tool-search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+                <input id="tool-search" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
                 <kbd id="search-kbd">⌘K</kbd>
             </div>
         </div>
@@ -61,40 +52,40 @@
 
     <div class="container" id="top">
         <header class="hero">
-            <div class="hero__eyebrow">Browser tools, ready to use</div>
-            <h1 class="logo">⚡ Lim<span>Tools</span></h1>
-            <p class="hero__value">Practical tools for work and focus, plus party games for the room. Everything runs in your browser — no installs, no sign-ups.</p>
+            <div class="hero__eyebrow">Browser party games</div>
+            <h1 class="logo">⚡ Lim<span>Tools</span> <em>Games</em></h1>
+            <p class="hero__value">Six party games for phones and the room. Join by QR code or room code — no app, no install, no sign-ups.</p>
             <div class="hero__meta">
                 <span>Built by Michael Lim</span>
                 <span>No installs</span>
-                <span>Free tools, no account</span>
+                <span>Free to play</span>
             </div>
 
-            <!-- Featured slot: rotates between one Work tool and one party game. Add premium entries via the feature flag. -->
+            <!-- Featured slot rotates between two strong party picks. -->
             <div class="featured" id="featured" data-feature="featured">
                 <div class="featured__head">
                     <span class="hero__featured-tag">Featured</span>
-                    <div class="featured__dots" role="tablist" aria-label="Featured tools">
-                        <button class="featured__dot" type="button" role="tab" aria-selected="true" aria-label="Show FlexPomo" data-featured-dot="0"></button>
-                        <button class="featured__dot" type="button" role="tab" aria-selected="false" aria-label="Show Mafia" data-featured-dot="1"></button>
+                    <div class="featured__dots" role="tablist" aria-label="Featured games">
+                        <button class="featured__dot" type="button" role="tab" aria-selected="true" aria-label="Show Mafia" data-featured-dot="0"></button>
+                        <button class="featured__dot" type="button" role="tab" aria-selected="false" aria-label="Show Two Tips" data-featured-dot="1"></button>
                     </div>
                 </div>
                 <div class="featured__slides">
-                    <a class="featured-card" href="flexpomo/" target="_blank" rel="noopener" data-featured-slide="0" data-tier="free">
-                        <span class="featured-card__icon" aria-hidden="true">🍅</span>
+                    <a class="featured-card" href="/mafia/" target="_blank" rel="noopener" data-featured-slide="0" data-tier="free">
+                        <img class="featured-card__img" src="assets/games/mafia.jpg" alt="" width="800" height="800">
                         <span class="featured-card__body">
-                            <span class="featured-card__kicker">Work · Focus</span>
-                            <span class="featured-card__title">FlexPomo</span>
-                            <span class="featured-card__desc">A flexible focus timer that fits your day, with intervals you control.</span>
+                            <span class="featured-card__kicker">Party Game · Secret Roles</span>
+                            <span class="featured-card__title">Mafia</span>
+                            <span class="featured-card__desc">Secret roles, day votes, and night actions — moderated by the app. Join by QR or room code.</span>
                         </span>
                         <span class="featured-card__cta">Open →</span>
                     </a>
-                    <a class="featured-card" href="/mafia/" target="_blank" rel="noopener" data-featured-slide="1" data-tier="free" hidden>
-                        <span class="featured-card__icon" aria-hidden="true">🕶️</span>
+                    <a class="featured-card" href="twotips/" target="_blank" rel="noopener" data-featured-slide="1" data-tier="free" hidden>
+                        <img class="featured-card__img" src="assets/games/two-tips.jpg" alt="" width="800" height="800">
                         <span class="featured-card__body">
-                            <span class="featured-card__kicker">Fun · Party Game</span>
-                            <span class="featured-card__title">Mafia</span>
-                            <span class="featured-card__desc">Secret roles, day votes, and night actions — moderated by the app. Join by QR or room code.</span>
+                            <span class="featured-card__kicker">Party Game · Co-op</span>
+                            <span class="featured-card__title">Two Tips</span>
+                            <span class="featured-card__desc">Every clue writer gives two secret words, matching clues cancel out, and one guess per turn.</span>
                         </span>
                         <span class="featured-card__cta">Open →</span>
                     </a>
@@ -102,207 +93,74 @@
             </div>
         </header>
 
-        <!-- Quiet premium preview: always visible, never gates free tools -->
-        <div class="premium-strip" data-feature="premium-preview">
-            <span class="premium-strip__lock" aria-hidden="true">🔒</span>
-            <p><strong>Premium games</strong> — a new tier is on the way. Free tools stay free.</p>
-            <span class="tool-badge tool-badge--soon">Coming soon</span>
-        </div>
-
-        <!-- Premium slot: revealed by LIMTOOLS_CONFIG.features.premium in script.js -->
-        <section class="premium-callout" data-feature="premium" hidden aria-label="Premium games">
-            <div>
-                <h3>Premium games</h3>
-                <p>More party formats, same browser-first experience. Coming soon.</p>
-            </div>
-            <div class="premium-callout__actions">
-                <button class="btn btn--primary" type="button" data-open-pricing>See plans</button>
-            </div>
-        </section>
-
-        <section class="tools-section" id="fun" data-section="fun">
-            <h2 class="section-title">🎉 Fun <span class="section-title__count" data-count>6 tools</span></h2>
-            <div class="tools-grid">
-            <a class="tool-card" data-group="fun" data-tier="free" href="/psychiatrist/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🛋️</span>
-                <span class="tool-name">Psychiatrist</span>
-                <span class="tool-desc">Phone party game for 2–20 players: one psychiatrist, a shared funny diagnosis, and a vote for the best patient.</span>
-                <span class="tool-meta"><span>2–20 players</span><span>No install</span></span>
-            </a>
-            <a class="tool-card" data-group="fun" data-tier="free" href="/order-up/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🍳</span>
-                <span class="tool-name">Order Up!</span>
-                <span class="tool-desc">Co-op kitchen relay for phones: pick a station, pass dishes down the line, and feed every customer before time runs out.</span>
-                <span class="tool-meta"><span>Co-op</span><span>Phones</span></span>
-            </a>
-            <a class="tool-card" data-group="fun" data-tier="free" href="/mafia/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🕶️</span>
-                <span class="tool-name">Mafia</span>
-                <span class="tool-desc">The app moderates secret roles, day votes, night actions, and the final handshake. Join by QR code or room code.</span>
-                <span class="tool-meta"><span>QR or room code</span><span>No install</span></span>
-            </a>
-            <a class="tool-card" data-group="fun" data-tier="free" href="/diddly-squat/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🧠</span>
-                <span class="tool-name">Diddly Squat</span>
-                <span class="tool-desc">Family quiz show for phones: scan the host QR, pick A–D answers, +100 for correct and −75 for wrong.</span>
-                <span class="tool-meta"><span>Quiz</span><span>No install</span></span>
-            </a>
-            <a class="tool-card" data-group="fun" data-tier="free" href="acrobattle/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🔤</span>
-                <span class="tool-name">Acrobattle</span>
-                <span class="tool-desc">Build a funny backronym from random letters, vote anonymously, and race to 30 points.</span>
-                <span class="tool-meta"><span>Vote &amp; score</span><span>No install</span></span>
-            </a>
-            <a class="tool-card" data-group="fun" data-tier="free" href="twotips/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🤫</span>
-                <span class="tool-name">Two Tips</span>
-                <span class="tool-desc">Co-op party game: every clue writer gives two secret words, matching clues cancel out, and one guess per turn.</span>
-                <span class="tool-meta"><span>Co-op</span><span>No install</span></span>
-            </a>
-            </div>
-        </section>
-
-        <section class="tools-section" id="entertainment" data-section="entertainment">
-            <h2 class="section-title">🎪 Entertainment <span class="section-title__count" data-count>3 tools</span></h2>
-            <div class="tools-grid">
-            <a class="tool-card" data-group="entertainment" data-tier="free" href="https://michaelelim.github.io/christmas-karaoke/" target="_blank" rel="noopener">
-                <span class="tool-category">Party Game</span>
-                <span class="tool-icon" aria-hidden="true">🎄</span>
-                <span class="tool-name">Christmas Karaoke</span>
-                <span class="tool-desc">Group karaoke in the browser: join by QR code or room code, vote on carols, and follow bouncing-ball lyrics.</span>
-                <span class="tool-meta"><span>Group karaoke</span><span>QR join</span></span>
-            </a>
-            <a class="tool-card" data-group="entertainment" data-tier="free" href="https://michaelelim.github.io/soundboard/" target="_blank" rel="noopener">
-                <span class="tool-category">Soundboard</span>
-                <span class="tool-icon" aria-hidden="true">🔊</span>
-                <span class="tool-name">Soundboard</span>
-                <span class="tool-desc">Drag &amp; drop MP3, WAV, or OGG files to create playable sound buttons in your browser.</span>
-                <span class="tool-meta"><span>Drag &amp; drop</span><span>Browser-only</span></span>
-            </a>
-            <a class="tool-card" data-group="entertainment" data-tier="free" href="scoreboard2025/" target="_blank" rel="noopener">
-                <span class="tool-category">Sports</span>
-                <span class="tool-icon" aria-hidden="true">🏆</span>
-                <span class="tool-name">Scoreboard</span>
-                <span class="tool-desc">Track scores on the field with one-tap add and double-tap remove, synced with your watch.</span>
-                <span class="tool-meta"><span>Watch sync</span><span>Field-ready</span></span>
-            </a>
-            </div>
-        </section>
-
-        <section class="tools-section" id="utilities" data-section="utilities">
-            <h2 class="section-title">🧰 Utilities <span class="section-title__count" data-count>4 tools</span></h2>
-            <div class="tools-grid">
-            <a class="tool-card" data-group="utilities" data-tier="free" href="ezconvert/" target="_blank" rel="noopener">
-                <span class="tool-category">Conversion</span>
-                <span class="tool-icon" aria-hidden="true">⚡</span>
-                <span class="tool-name">EZConvert</span>
-                <span class="tool-desc">Drag &amp; drop files to convert images, text, CSV/JSON, and video thumbnails. Runs in your browser, no uploads.</span>
-                <span class="tool-meta"><span>Browser-only</span><span>No uploads</span></span>
-            </a>
-            <a class="tool-card" data-group="utilities" data-tier="free" href="sunrise/" target="_blank" rel="noopener">
-                <span class="tool-category">Wellness</span>
-                <span class="tool-icon" aria-hidden="true">🌅</span>
-                <span class="tool-name">Sunrise</span>
-                <span class="tool-desc">Alarm clock with a screen sunrise simulation. Wind down with white, brown, ocean, or rain noise.</span>
-                <span class="tool-meta"><span>Alarm</span><span>Ambient sound</span></span>
-            </a>
-            <a class="tool-card" data-group="utilities" data-tier="free" href="mindful/" target="_blank" rel="noopener">
-                <span class="tool-category">Wellness</span>
-                <span class="tool-icon" aria-hidden="true">🧘</span>
-                <span class="tool-name">Mindful</span>
-                <span class="tool-desc">Meditation timer with ambient sound and guided breathing, including box breathing and 4-7-8.</span>
-                <span class="tool-meta"><span>Timer</span><span>Guided breathing</span></span>
-            </a>
-            <a class="tool-card" data-group="utilities" data-tier="free" href="voicegen/" target="_blank" rel="noopener">
-                <span class="tool-category">Productivity</span>
-                <span class="tool-icon" aria-hidden="true">🎙️</span>
-                <span class="tool-name">VoiceGen</span>
-                <span class="tool-desc">Text-to-speech with voice, pitch, and speed controls. Speak, pause, resume, or download the audio.</span>
-                <span class="tool-meta"><span>Text-to-speech</span><span>Download</span></span>
-            </a>
-            </div>
-        </section>
-
-        <section class="tools-section" id="work" data-section="work">
-            <h2 class="section-title">💼 Work <span class="section-title__count" data-count>4 tools</span></h2>
-            <div class="tools-grid">
-            <a class="tool-card" data-group="work" data-tier="free" href="clipboarder/" target="_blank" rel="noopener">
-                <span class="tool-category">Productivity</span>
-                <span class="tool-icon" aria-hidden="true">📋</span>
-                <span class="tool-name">Clipboarder</span>
-                <span class="tool-desc">Quick-access clipboard buttons with tabs, favorites, and one-click copy for email templates and case notes.</span>
-                <span class="tool-meta"><span>Templates</span><span>One-click copy</span></span>
-            </a>
-            <a class="tool-card" data-group="work" data-tier="free" href="flexpomo/" target="_blank" rel="noopener">
-                <span class="tool-category">Focus</span>
-                <span class="tool-icon" aria-hidden="true">🍅</span>
-                <span class="tool-name">FlexPomo</span>
-                <span class="tool-desc">Flexible Pomodoro timer with customizable intervals for focused, structured work sessions.</span>
-                <span class="tool-meta"><span>Custom intervals</span><span>Focus</span></span>
-            </a>
-            <a class="tool-card" data-group="work" data-tier="free" href="jobcoach-frontend/" target="_blank" rel="noopener">
-                <span class="tool-category">Career</span>
-                <span class="tool-icon" aria-hidden="true">💼</span>
-                <span class="tool-name">JobCoach</span>
-                <span class="tool-desc">A focused workspace to find work and navigate each stage of the job search.</span>
-                <span class="tool-meta"><span>Job search</span><span>Career</span></span>
-            </a>
-            <a class="tool-card" data-group="work" data-tier="free" href="stockviz/" target="_blank" rel="noopener">
-                <span class="tool-category">Finance</span>
-                <span class="tool-icon" aria-hidden="true">📈</span>
-                <span class="tool-name">StockViz</span>
-                <span class="tool-desc">Compare your trades against buy-and-hold with charts, indicators, and shareable strategies.</span>
-                <span class="tool-meta"><span>Charts</span><span>Indicators</span></span>
-            </a>
-            </div>
-        </section>
-
-        <!-- Premium section skeleton: hidden until LIMTOOLS_CONFIG.features.premium is true -->
-        <section class="tools-section" id="premium" data-feature="premium" hidden>
-            <h2 class="section-title">✨ Premium Games <span class="section-title__count">Coming soon</span></h2>
-            <div class="tools-grid">
-                <div class="tool-card tool-card--premium" data-tier="premium">
-                    <span class="tool-badge tool-badge--premium">Premium</span>
-                    <span class="tool-category">Premium Game</span>
-                    <span class="tool-icon" aria-hidden="true">🎟️</span>
-                    <span class="tool-name">Your first premium title</span>
-                    <span class="tool-desc">Reserved slot for a paid release. Card states for free, premium, and coming soon are already styled.</span>
-                    <span class="tool-meta"><span>One-time unlock</span><span>Browser-only</span></span>
+        <section class="tools-section" id="games" data-section="games">
+            <h2 class="section-title">🎉 Party Games <span class="section-title__count" data-count>6 games</span></h2>
+            <div class="tools-grid games-grid">
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="/psychiatrist/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/psychiatrist.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Psychiatrist</span>
+                    <span class="tool-desc">Phone party game for 2–20 players: one psychiatrist, a shared funny diagnosis, and a vote for the best patient.</span>
+                    <span class="tool-meta"><span>2–20 players</span><span>No install</span></span>
                 </div>
-                <div class="tool-card tool-card--premium tool-card--locked tool-card--soon" data-tier="premium" aria-disabled="true">
-                    <span class="tool-badge tool-badge--soon">Coming soon</span>
-                    <span class="tool-category">Premium Game</span>
-                    <span class="tool-icon" aria-hidden="true">🧩</span>
-                    <span class="tool-name">Next premium title</span>
-                    <span class="tool-desc">A waitlist-style card for upcoming releases, ready to swap in once a game is announced.</span>
-                    <span class="tool-meta"><span>Waitlist</span><span>Coming soon</span></span>
+            </a>
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="/order-up/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/order-up.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Order Up!</span>
+                    <span class="tool-desc">Co-op kitchen relay for phones: pick a station, pass dishes down the line, and feed every customer before time runs out.</span>
+                    <span class="tool-meta"><span>Co-op</span><span>Phones</span></span>
                 </div>
+            </a>
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="/mafia/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/mafia.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Mafia</span>
+                    <span class="tool-desc">The app moderates secret roles, day votes, night actions, and the final handshake. Join by QR code or room code.</span>
+                    <span class="tool-meta"><span>QR or room code</span><span>No install</span></span>
+                </div>
+            </a>
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="/diddly-squat/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/diddly-squat.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Diddly Squat</span>
+                    <span class="tool-desc">Family quiz show for phones: scan the host QR, pick A–D answers, +100 for correct and −75 for wrong.</span>
+                    <span class="tool-meta"><span>Quiz</span><span>No install</span></span>
+                </div>
+            </a>
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="acrobattle/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/acrobattle.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Acrobattle</span>
+                    <span class="tool-desc">Build a funny backronym from random letters, vote anonymously, and race to 30 points.</span>
+                    <span class="tool-meta"><span>Vote &amp; score</span><span>No install</span></span>
+                </div>
+            </a>
+            <a class="tool-card tool-card--game" data-group="games" data-tier="free" href="twotips/" target="_blank" rel="noopener">
+                <div class="tool-media"><img src="assets/games/two-tips.jpg" alt="" width="800" height="800" loading="lazy"></div>
+                <div class="tool-body">
+                    <span class="tool-category">Party Game</span>
+                    <span class="tool-name">Two Tips</span>
+                    <span class="tool-desc">Co-op party game: every clue writer gives two secret words, matching clues cancel out, and one guess per turn.</span>
+                    <span class="tool-meta"><span>Co-op</span><span>No install</span></span>
+                </div>
+            </a>
             </div>
         </section>
 
         <div class="empty-state" id="empty-state" hidden>
             <h3>Nothing here yet</h3>
-            <p>Try “game”, “focus”, or “wellness” — or clear the search to see everything.</p>
+            <p>Try “quiz”, “co-op”, or “Mafia” — or clear the search to see all six games.</p>
         </div>
-
-        <!-- Pricing modal skeleton: opens only when premium UI is enabled -->
-        <dialog id="pricing-dialog" aria-labelledby="pricing-title">
-            <h3 id="pricing-title">LimTools Premium</h3>
-            <p>Pricing and checkout will live here. One-time unlocks are the planned default so free tools stay free.</p>
-            <div class="premium-callout__actions">
-                <button class="btn btn--ghost" type="button" data-close-pricing>Close</button>
-            </div>
-        </dialog>
 
         <footer>
             <p class="footer__owner">LimTools is designed, built, and maintained by <strong>Michael Lim</strong>.</p>
-            <p>© 2025–2026 Michael Lim · <a href="https://github.com/michaelelim" target="_blank" rel="noopener">GitHub</a> · Free tools stay free · Built with ☕ and zero meetings</p>
+            <p>© 2025–2026 Michael Lim · <a href="https://github.com/michaelelim" target="_blank" rel="noopener">GitHub</a> · Free party games · Built with ☕ and zero meetings</p>
         </footer>
     </div>
     <script src="script.js"></script>
